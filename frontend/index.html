@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pune Metro - Smart Ticketing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Pune Metro - Smart Ticketing</h1>
+        <p>Face-based Contactless Journey</p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" onclick="showTab('booking')">
+          Book Ticket
+        </button>
+        <button class="tab" onclick="showTab('entry')">Entry Gate</button>
+        <button class="tab" onclick="showTab('exit')">Exit Gate</button>
+      </nav>
+
+      <!-- Booking Tab -->
+      <div id="booking" class="tab-content active">
+
+        <div class="booking-container">
+          <!-- Left Side: Fare, Journey, Camera -->
+          <div class="booking-left">
+            <div class="fare-box">
+              <div class="fare-label">Fare</div>
+              <div class="fare-amount" id="fareDisplay">₹0</div>
+            </div>
+
+            <div class="journey-box">
+              <div class="journey-item">
+                <div class="journey-label">Source</div>
+                <div class="journey-value">Swargate</div>
+              </div>
+              <div class="journey-arrow">→</div>
+              <div class="journey-item">
+                <div class="journey-label">Destination</div>
+                <div class="journey-value" id="destinationDisplay">
+                  Select Station
+                </div>
+              </div>
+            </div>
+
+            <div class="camera-section">
+              <div class="video-container">
+                <video id="bookingVideo" autoplay playsinline></video>
+                <canvas id="bookingOverlay" class="face-overlay"></canvas>
+              </div>
+              <canvas id="bookingCanvas" style="display: none"></canvas>
+              <div class="camera-status">Camera Active</div>
+            </div>
+          </div>
+
+          <!-- Right Side: Station Selection -->
+          <div class="stations-section">
+            <h3>Select Destination Station</h3>
+            <div class="stations-grid">
+              <!-- Purple Line (North) -->
+              <div class="station-box purple-line" data-station="PCMC" data-fare="30">
+                <div class="station-name">PCMC</div>
+                <div class="station-fare">₹30</div>
+              </div>
+              <div class="station-box purple-line" data-station="Sant Tukaram Nagar" data-fare="30">
+                <div class="station-name">Sant Tukaram Nagar</div>
+                <div class="station-fare">₹30</div>
+              </div>
+              <div class="station-box purple-line" data-station="Bhosari" data-fare="30">
+                <div class="station-name">Bhosari</div>
+                <div class="station-fare">₹30</div>
+              </div>
+              <div class="station-box purple-line" data-station="Kasarwadi" data-fare="30">
+                <div class="station-name">Kasarwadi</div>
+                <div class="station-fare">₹30</div>
+              </div>
+              <div class="station-box purple-line" data-station="Phugewadi" data-fare="25">
+                <div class="station-name">Phugewadi</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box purple-line" data-station="Dapodi" data-fare="25">
+                <div class="station-name">Dapodi</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box purple-line" data-station="Bopodi" data-fare="25">
+                <div class="station-name">Bopodi</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box purple-line" data-station="Khadki" data-fare="25">
+                <div class="station-name">Khadki</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box purple-line" data-station="Shivaji Nagar" data-fare="20">
+                <div class="station-name">Shivaji Nagar</div>
+                <div class="station-fare">₹20</div>
+              </div>
+              <div class="station-box purple-line" data-station="District Court (Purple Line)" data-fare="15">
+                <div class="station-name">District Court</div>
+                <div class="station-fare">₹15</div>
+              </div>
+              <div class="station-box purple-line" data-station="Kasba Peth (Budhwar Peth)" data-fare="15">
+                <div class="station-name">Kasba Peth</div>
+                <div class="station-fare">₹15</div>
+              </div>
+              <div class="station-box purple-line" data-station="Mandai" data-fare="10">
+                <div class="station-name">Mandai</div>
+                <div class="station-fare">₹10</div>
+              </div>
+
+              <!-- Blue Line (West) -->
+              <div class="station-box blue-line" data-station="Vanaz" data-fare="25">
+                <div class="station-name">Vanaz</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Anand Nagar" data-fare="25">
+                <div class="station-name">Anand Nagar</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Ideal Colony" data-fare="25">
+                <div class="station-name">Ideal Colony</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Nal Stop" data-fare="25">
+                <div class="station-name">Nal Stop</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Garware College" data-fare="25">
+                <div class="station-name">Garware College</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Deccan Gymkhana" data-fare="20">
+                <div class="station-name">Deccan Gymkhana</div>
+                <div class="station-fare">₹20</div>
+              </div>
+              <div class="station-box blue-line" data-station="Chhatrapati Sambhaji Udyan" data-fare="20">
+                <div class="station-name">Sambhaji Udyan</div>
+                <div class="station-fare">₹20</div>
+              </div>
+              <div class="station-box blue-line" data-station="PMC" data-fare="20">
+                <div class="station-name">PMC</div>
+                <div class="station-fare">₹20</div>
+              </div>
+              <div class="station-box blue-line" data-station="District Court (Blue Line)" data-fare="15">
+                <div class="station-name">District Court</div>
+                <div class="station-fare">₹15</div>
+              </div>
+              <div class="station-box blue-line" data-station="Mangalwar Peth (RTO)" data-fare="20">
+                <div class="station-name">Mangalwar Peth</div>
+                <div class="station-fare">₹20</div>
+              </div>
+              <div class="station-box blue-line" data-station="Pune Railway Station" data-fare="20">
+                <div class="station-name">Pune Railway Stn</div>
+                <div class="station-fare">₹20</div>
+              </div>
+              <div class="station-box blue-line" data-station="Ruby Hall Clinic" data-fare="25">
+                <div class="station-name">Ruby Hall Clinic</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Bund Garden" data-fare="25">
+                <div class="station-name">Bund Garden</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Yerwada" data-fare="25">
+                <div class="station-name">Yerwada</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Kalyani Nagar" data-fare="25">
+                <div class="station-name">Kalyani Nagar</div>
+                <div class="station-fare">₹25</div>
+              </div>
+              <div class="station-box blue-line" data-station="Ramwadi" data-fare="25">
+                <div class="station-name">Ramwadi</div>
+                <div class="station-fare">₹25</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bookingResult" class="result"></div>
+      </div>
+
+      <!-- Entry Gate Tab -->
+      <div id="entry" class="tab-content">
+        <h2>Entry Gate Verification</h2>
+        <div class="camera-section">
+          <div class="video-container">
+            <video id="entryVideo" autoplay playsinline></video>
+            <canvas id="entryOverlay" class="face-overlay"></canvas>
+          </div>
+          <canvas id="entryCanvas" style="display: none"></canvas>
+          <div class="camera-status">Camera Active</div>
+          <button class="verify-btn" onclick="verifyEntry()">
+             Verify Entry
+          </button>
+        </div>
+        <div id="entryResult" class="result"></div>
+      </div>
+
+      <!-- Exit Gate Tab -->
+      <div id="exit" class="tab-content">
+        <h2>  Exit Gate Verification</h2>
+        <div class="camera-section">
+          <div class="video-container">
+            <video id="exitVideo" autoplay playsinline></video>
+            <canvas id="exitOverlay" class="face-overlay"></canvas>
+          </div>
+          <canvas id="exitCanvas" style="display: none"></canvas>
+          <div class="camera-status">Camera Active</div>
+          <button class="verify-btn" onclick="verifyExit()">
+             Verify Exit
+          </button>
+        </div>
+        <div id="exitResult" class="result"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
